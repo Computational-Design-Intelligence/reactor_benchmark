@@ -36,7 +36,7 @@ def cross_section():
 
     Variable information (x):
     Specifically x contains 6 groups of 6 interpolating points
-    that define the cross section of the reactor at 6 locations along the axial direction.
+    that define the cross section of the reactor at 6 locations along the axial direction.F
     The cross section is defined by a Polar Gaussian process
     that is interpolated between the 6 points.
     The bounds have been normalised between 0 and 1.

@@ -100,7 +100,6 @@ class Polar(gpx.kernels.AbstractKernel):
         return K.squeeze()
 
 
-
 def gp_interpolate_polar(X, y, n_interp):
     # Simulate data
     angles = jnp.linspace(0, 2 * jnp.pi, num=n_interp).reshape(-1, 1)
@@ -112,21 +111,21 @@ def gp_interpolate_polar(X, y, n_interp):
     # Define polar Gaussian process
     PKern = Polar()
     meanf = gpx.mean_functions.Zero()
-    likelihood = gpx.Gaussian(
-        num_datapoints=len(X), obs_noise=jnp.array(0.000000000001)
+    likelihood = gpx.likelihoods.Gaussian(
+        num_datapoints=len(X), obs_stddev=jnp.array(0.000000000001)
     )
-    circlular_posterior = gpx.Prior(mean_function=meanf, kernel=PKern) * likelihood
+    circlular_posterior = gpx.gps.Prior(mean_function=meanf, kernel=PKern) * likelihood
 
     # Optimise GP's marginal log-likelihood using Adam
     opt_posterior, history = gpx.fit(
         model=circlular_posterior,
-        objective=jit(gpx.ConjugateMLL(negative=True)),
+        objective=jit(gpx.objectives.ConjugateMLL(negative=True)),
         train_data=D,
         optim=ox.adamw(learning_rate=0.05),
         num_iters=500,
         key=key,
     )
-
+    latent_dist = opt_posterior.predict(angles, train_data=D)
     posterior_rv = opt_posterior.likelihood(opt_posterior.predict(angles, train_data=D))
     mu = posterior_rv.mean()
     return angles, mu

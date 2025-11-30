@@ -7,28 +7,28 @@ dependencies:
   - python=3.10.4
   - pip
   - pip:
-    - gpjax==0.6.7
-    - jax==0.4.9
-    - jaxkern
-    - jaxlib==0.4.7
+    - flask
+    - gpjax==0.8.0
+    - jax==0.4.23
+    - jaxkern==0.0.5
+    - jaxlib==0.4.23
     - jaxlinop
     - jaxtyping
-    - jaxutils
+    - jaxutils==0.0.8
     - jinja2
-    - flask
     - markupsafe
     - ml-collections
     - matplotlib
-    - numpy==1.21
+    - numpy
     - imageio
-    - optax
+    - optax==0.1.9
     - pre-commit
     - py
     - pyfoam
     - pytest
-    - pyyaml
-    - scipy<=1.12.0
-    - toml
+    - pyyaml==6.0.3
+    - scipy==1.10.1
+    - toml==0.10.2
     - toolz
     - tqdm
     - typeguard

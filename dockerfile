@@ -16,12 +16,23 @@ COPY . /root
 
 SHELL ["/bin/bash", "-c"]
 
-RUN yum -y install bzip2 && \
-    bash -c "$(curl -L micro.mamba.pm/install.sh)" && \
-    echo "source /root/micromamba/etc/profile.d/mamba.sh" >> ~/.bashrc && \
-    /root/.local/bin/micromamba env create -f /root/environment.yml && \
+# Install micromamba
+RUN bash -c "$(curl -L micro.mamba.pm/install.sh)" && \
+    echo "source /root/micromamba/etc/profile.d/mamba.sh" >> ~/.bashrc
+
+# Set pip to prefer binary wheels before creating environment
+ENV PIP_PREFER_BINARY=1
+
+# Create environment from environment.yml
+RUN /root/.local/bin/micromamba env create -f /root/environment.yml && \
     echo "micromamba activate benchmark_env" >> ~/.bashrc
-RUN yum -y install sqlite
+
+# RUN yum -y install bzip2 && \
+#     bash -c "$(curl -L micro.mamba.pm/install.sh)" && \
+#     echo "source /root/micromamba/etc/profile.d/mamba.sh" >> ~/.bashrc && \
+#     /root/.local/bin/micromamba env create -f /root/environment.yml && \
+#     echo "micromamba activate benchmark_env" >> ~/.bashrc
+# RUN yum -y install sqlite
 
 RUN echo "export WM_COMPILER_TYPE=ThirdParty" >> ~/.bashrc && \
     echo "export WM_COMPILER=Gcc48" >> ~/.bashrc && \
@@ -41,7 +52,7 @@ ENV FLASK_APP=reactor_design_problem/functions.py
 ENV FLASK_RUN_HOST=0.0.0.0
 ENV FLASK_RUN_PORT=5001
 
-CMD bash -c "source /opt/OpenFOAM/OpenFOAM-v1906/etc/bashrc && flask run"
+CMD bash -c "source /opt/OpenFOAM/OpenFOAM-v1906/etc/bashrc && /root/.local/bin/micromamba run -n benchmark_env flask run"
 
 
 # just run interactive shell for now

@@ -23,7 +23,8 @@ startTime       0;
 
 stopAt          endTime;
 
-endTime         70;
+endTime         5;
+//previously 70//
 
 deltaT          0.000001;
 
